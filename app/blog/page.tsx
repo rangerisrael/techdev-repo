@@ -49,7 +49,7 @@ export default async function BlogPage(props: PageProps<"/blog">) {
       <div className="mx-auto w-full max-w-[1240px] px-6 py-14 sm:px-8">
         <FadeIn className="mb-10">
           <span className="mb-2 block font-mono text-sm text-primary/70">{"// writing"}</span>
-          <h1 className="mb-3 font-serif text-3xl font-medium sm:text-4xl">Blog</h1>
+          <h1 className="mb-3 font-heading text-3xl font-bold tracking-tight sm:text-4xl">Blog</h1>
           {activeTag ? (
             <p className="text-muted-foreground">
               Showing posts tagged{" "}

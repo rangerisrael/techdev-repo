@@ -1,8 +1,12 @@
 import "server-only";
 
 import type { BlogEngagementRepository } from "./blog-engagement-repository";
+import type { BrainNoteRepository } from "./brain-note-repository";
 import type { ContactMessageRepository } from "./contact-message-repository";
 import { DrizzleBlogEngagementRepository } from "./drizzle-blog-engagement-repository";
+import { DrizzleBrainNoteRepository } from "./drizzle-brain-note-repository";
+import { DrizzleSiteThemeRepository } from "./drizzle-site-theme-repository";
+import type { SiteThemeRepository } from "./site-theme-repository";
 import { DrizzleContactMessageRepository } from "./drizzle-contact-message-repository";
 import { DrizzlePortfolioAdminRepository } from "./drizzle-portfolio-admin-repository";
 import { FallbackPortfolioRepository } from "./fallback-portfolio-repository";
@@ -28,6 +32,10 @@ export type { ContactMessageRepository } from "./contact-message-repository";
 export { DrizzleContactMessageRepository } from "./drizzle-contact-message-repository";
 export type { BlogCommentInput, BlogEngagementRepository } from "./blog-engagement-repository";
 export { DrizzleBlogEngagementRepository } from "./drizzle-blog-engagement-repository";
+export type { BrainNoteRepository } from "./brain-note-repository";
+export { DrizzleBrainNoteRepository } from "./drizzle-brain-note-repository";
+export type { SiteThemeRepository } from "./site-theme-repository";
+export { DrizzleSiteThemeRepository } from "./drizzle-site-theme-repository";
 
 /**
  * Composition root for the portfolio DAL. Pages/Server Components should
@@ -67,4 +75,21 @@ export function getContactMessageRepository(): ContactMessageRepository {
  */
 export function getBlogEngagementRepository(): BlogEngagementRepository {
   return new DrizzleBlogEngagementRepository();
+}
+
+/**
+ * Composition root for "My brain" notes — authored in the admin, read by
+ * the public /brain page (which handles a database failure itself).
+ */
+export function getBrainNoteRepository(): BrainNoteRepository {
+  return new DrizzleBrainNoteRepository();
+}
+
+/**
+ * Composition root for the admin-chosen light-mode palette. Read on every
+ * page by the root layout (via lib/theme/load-light-theme.ts, which falls
+ * back to the defaults on failure) and written from /admin/theme.
+ */
+export function getSiteThemeRepository(): SiteThemeRepository {
+  return new DrizzleSiteThemeRepository();
 }

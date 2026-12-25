@@ -98,7 +98,7 @@ export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
               <BlogReactionRow reactions={post.reactionBreakdown} />
             ) : null}
 
-            <h1 className="mb-4 font-serif text-3xl font-medium sm:text-4xl">{post.title}</h1>
+            <h1 className="mb-4 font-heading text-3xl font-bold tracking-tight sm:text-4xl">{post.title}</h1>
 
             <div className="mb-6 flex flex-wrap gap-2 font-mono text-sm text-amber">
               {post.tags.map((tag) => (
@@ -164,7 +164,7 @@ export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
 
             {isLive ? (
               <div className="mt-10 border-t border-line pt-8">
-                <h2 className="mb-4 font-serif text-xl font-medium">
+                <h2 className="mb-4 font-heading text-xl font-bold tracking-tight">
                   Comments {comments.length > 0 ? `(${comments.length})` : ""}
                 </h2>
                 <div className="mb-6">

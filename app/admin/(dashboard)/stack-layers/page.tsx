@@ -21,7 +21,7 @@ export default async function StackLayersPage() {
     <div className="space-y-6">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-lg font-semibold text-foreground">Stack layers</h1>
+          <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground">Stack layers</h1>
           <p className="text-sm text-muted-foreground">
             The stack diagram.
           </p>
@@ -34,7 +34,7 @@ export default async function StackLayersPage() {
       {rows.length === 0 ? (
         <p className="text-sm text-muted-foreground">No stack layers yet.</p>
       ) : (
-        <div className="rounded-lg border border-border">
+        <div className="overflow-hidden rounded-xl border border-border bg-card shadow-[0_1px_2px_rgb(0_0_0/0.04)]">
           <Table>
             <TableHeader>
               <TableRow>

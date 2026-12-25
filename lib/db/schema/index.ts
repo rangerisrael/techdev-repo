@@ -8,3 +8,5 @@ export * from "./contact-links";
 export * from "./contact-messages";
 export * from "./blog-posts";
 export * from "./blog-comments";
+export * from "./brain-notes";
+export * from "./site-theme";

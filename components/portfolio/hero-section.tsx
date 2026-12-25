@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 
 import avatar from "@/public/avatar.jpeg";
@@ -12,14 +13,31 @@ interface HeroSectionProps {
   statusItems: StatusItem[];
 }
 
+/**
+ * Splits the headline so one phrase can be coloured with the primary
+ * colour. Wrap the phrase in *asterisks* in Admin → Site config to choose
+ * it; otherwise the last three words are highlighted.
+ */
+function splitHeadline(headline: string): { lead: string; highlight: string } {
+  const marked = headline.match(/^(.*?)\*([^*]+)\*(.*)$/);
+  if (marked) return { lead: marked[1], highlight: `${marked[2]}${marked[3]}` };
+
+  const words = headline.trim().split(/\s+/);
+  if (words.length <= 4) return { lead: headline, highlight: "" };
+  return { lead: `${words.slice(0, -3).join(" ")} `, highlight: words.slice(-3).join(" ") };
+}
+
 export function HeroSection({ config, statusItems }: HeroSectionProps) {
+  const headline = splitHeadline(config.headline);
+
   return (
     <header className="relative isolate grid grid-cols-1 items-start gap-12 lg:items-center py-14 sm:py-24 lg:grid-cols-[1.4fr_1fr]">
       <HeroBackground />
       <FadeIn>
         <p className="mb-4.5 font-mono text-[13px] text-amber">{config.kicker}</p>
-        <h1 className="mb-5 font-serif text-[42px] font-medium leading-[1.05] tracking-[-0.01em] sm:text-[56px] lg:text-[68px]">
-          {config.headline}
+        <h1 className="mb-5 font-heading text-[40px] font-extrabold leading-[1.05] tracking-[-0.035em] sm:text-[54px] lg:text-[64px]">
+          {headline.lead}
+          {headline.highlight ? <span className="text-primary">{headline.highlight}</span> : null}
         </h1>
         <p className="mb-8 max-w-[46ch] text-lg text-muted-foreground">
           {config.subheadline}
@@ -27,20 +45,17 @@ export function HeroSection({ config, statusItems }: HeroSectionProps) {
         <div className="flex flex-wrap gap-3.5">
           <a
             href={config.primaryCta.href}
-            className={buttonVariants({
-              className:
-                "h-auto rounded-md bg-primary px-5 py-3 text-sm font-medium text-primary-foreground hover:bg-primary/85",
-            })}
+            className={buttonVariants({ size: "lg" })}
           >
             {config.primaryCta.label}
+            <ArrowRight
+              className="group-hover/button:translate-x-0.5 motion-reduce:group-hover/button:translate-x-0"
+              aria-hidden
+            />
           </a>
           <a
             href={config.secondaryCta.href}
-            className={buttonVariants({
-              variant: "outline",
-              className:
-                "h-auto rounded-md border-line bg-transparent px-5 py-3 text-sm font-medium text-foreground hover:border-primary hover:text-primary",
-            })}
+            className={buttonVariants({ variant: "outline", size: "lg" })}
           >
             {config.secondaryCta.label}
           </a>

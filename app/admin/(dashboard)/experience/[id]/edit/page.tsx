@@ -21,7 +21,7 @@ export default async function EditExperiencePage(
         >
           ← Experience
         </Link>
-        <h1 className="text-lg font-semibold text-foreground">Edit experience entry</h1>
+        <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground">Edit experience entry</h1>
         <p className="text-sm text-muted-foreground">{entry.role}</p>
       </div>
 

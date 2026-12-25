@@ -20,7 +20,7 @@ export default async function ContactLinksPage() {
     <div className="space-y-6">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-lg font-semibold text-foreground">Contact links</h1>
+          <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground">Contact links</h1>
           <p className="text-sm text-muted-foreground">
             Shown in the contact section.
           </p>
@@ -33,7 +33,7 @@ export default async function ContactLinksPage() {
       {rows.length === 0 ? (
         <p className="text-sm text-muted-foreground">No contact links yet.</p>
       ) : (
-        <div className="rounded-lg border border-border">
+        <div className="overflow-hidden rounded-xl border border-border bg-card shadow-[0_1px_2px_rgb(0_0_0/0.04)]">
           <Table>
             <TableHeader>
               <TableRow>
