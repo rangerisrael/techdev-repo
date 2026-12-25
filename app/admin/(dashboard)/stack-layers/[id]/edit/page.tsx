@@ -21,7 +21,7 @@ export default async function EditStackLayerPage(
         >
           ← Stack layers
         </Link>
-        <h1 className="text-lg font-semibold text-foreground">Edit stack layer</h1>
+        <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground">Edit stack layer</h1>
         <p className="text-sm text-muted-foreground">{layer.title}</p>
       </div>
 

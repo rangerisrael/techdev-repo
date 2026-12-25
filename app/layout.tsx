@@ -1,23 +1,26 @@
 import type { Metadata } from "next";
-import { Fraunces, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { ThemeProvider } from "@/components/theme/theme-provider";
+import { buildLightThemeCss } from "@/lib/theme/light-theme";
+import { loadLightTheme } from "@/lib/theme/load-light-theme";
 import "./globals.css";
 
-const fraunces = Fraunces({
-  variable: "--font-serif",
+/** Headings: confident, modern geometric sans. */
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
-  weight: "variable",
-  axes: ["opsz"],
+  weight: ["500", "600", "700", "800"],
 });
 
-const plexSans = IBM_Plex_Sans({
-  variable: "--font-sans",
+/** Body text: built for screens, the most readable at small sizes. */
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
 });
 
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-geist-mono",
+/** Labels, status panel and code. */
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains",
   subsets: ["latin"],
   weight: ["400", "500"],
 });
@@ -28,13 +31,22 @@ export const metadata: Metadata = {
     "Israel builds the systems behind the interface — React and Next.js on the front end, Node.js and TypeScript services underneath.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  // Admin-chosen light-mode palette (/admin/theme). Only hex colours make it
+  // into this CSS (see normalizeLightTheme), so inlining it is safe.
+  const lightThemeCss = buildLightThemeCss(await loadLightTheme());
+
   return (
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${fraunces.variable} ${plexSans.variable} ${plexMono.variable} h-full antialiased`}
+      className={`${jakarta.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
+      {lightThemeCss ? (
+        <head>
+          <style id="light-theme" dangerouslySetInnerHTML={{ __html: lightThemeCss }} />
+        </head>
+      ) : null}
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
           {children}

@@ -21,7 +21,7 @@ export default async function EditProjectPage(
         >
           ← Projects
         </Link>
-        <h1 className="text-lg font-semibold text-foreground">Edit project</h1>
+        <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground">Edit project</h1>
         <p className="text-sm text-muted-foreground">{project.title}</p>
       </div>
 

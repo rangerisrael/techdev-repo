@@ -13,7 +13,7 @@ export default function NewBlogPostPage() {
         >
           ← Blog
         </Link>
-        <h1 className="text-lg font-semibold text-foreground">New blog post</h1>
+        <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground">New blog post</h1>
         <p className="text-sm text-muted-foreground">
           Leave slug blank to generate one from the title.
         </p>

@@ -16,7 +16,7 @@ export default async function MessagesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-lg font-semibold text-foreground">Messages</h1>
+        <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground">Messages</h1>
         <p className="text-sm text-muted-foreground">
           Submissions from the public contact form
           {unreadCount > 0 ? ` — ${unreadCount} unread` : ""}.

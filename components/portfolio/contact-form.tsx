@@ -78,7 +78,6 @@ export function ContactForm() {
           <Button
             type="button"
             variant="outline"
-            className="border-line"
             onClick={() => setSuccess(false)}
           >
             Send another message
@@ -183,7 +182,8 @@ export function ContactForm() {
               <Button
                 type="submit"
                 disabled={isPending}
-                className="h-11 gap-2 rounded-lg px-6 text-sm font-medium hover:bg-primary/85"
+                size="lg"
+                className="px-6"
               >
                 {isPending ? (
                   <>
@@ -193,7 +193,10 @@ export function ContactForm() {
                 ) : (
                   <>
                     Send message
-                    <Send className="h-4 w-4" aria-hidden />
+                    <Send
+                      className="h-4 w-4 group-hover/button:translate-x-0.5 group-hover/button:-translate-y-0.5 motion-reduce:group-hover/button:translate-0"
+                      aria-hidden
+                    />
                   </>
                 )}
               </Button>

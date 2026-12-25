@@ -23,7 +23,7 @@ export default async function EditBlogPostPage(
         >
           ← Blog
         </Link>
-        <h1 className="text-lg font-semibold text-foreground">Edit blog post</h1>
+        <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground">Edit blog post</h1>
         <p className="text-sm text-muted-foreground">{post.title}</p>
       </div>
 

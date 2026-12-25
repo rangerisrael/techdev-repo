@@ -21,7 +21,7 @@ export default async function EditNavLinkPage(
         >
           ← Nav links
         </Link>
-        <h1 className="text-lg font-semibold text-foreground">Edit nav link</h1>
+        <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground">Edit nav link</h1>
         <p className="text-sm text-muted-foreground">{navLink.label}</p>
       </div>
 

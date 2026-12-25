@@ -13,7 +13,7 @@ export default function NewExperiencePage() {
         >
           ← Experience
         </Link>
-        <h1 className="text-lg font-semibold text-foreground">New experience entry</h1>
+        <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground">New experience entry</h1>
       </div>
 
       <ExperienceForm action={createExperience} />

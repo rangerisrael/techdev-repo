@@ -13,7 +13,7 @@ export default function NewContactLinkPage() {
         >
           ← Contact links
         </Link>
-        <h1 className="text-lg font-semibold text-foreground">New contact link</h1>
+        <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground">New contact link</h1>
       </div>
 
       <ContactLinkForm action={createContactLink} />

@@ -27,8 +27,8 @@ export function SiteNav({ brand, links }: { brand: string; links: NavLink[] }) {
       <div className="mx-auto flex max-w-[1100px] items-center justify-between px-6 py-[18px] sm:px-8">
         <div className="flex items-center gap-3">
           <Image className="h-12.5 w-12.5 rounded-full object-cover" src="/logo.jpg" alt="my brand" width={50} height={50} />
-          <span className="font-mono text-sm text-muted-foreground">
-            <strong className="font-medium text-foreground">{brand}</strong>
+          <span className="font-heading text-base text-muted-foreground">
+            <strong className="font-bold tracking-tight text-foreground">{brand}</strong>
           </span>
         </div>
 
@@ -38,7 +38,7 @@ export function SiteNav({ brand, links }: { brand: string; links: NavLink[] }) {
               <li key={link.href}>
                 <a
                   href={resolveNavHref(link.href)}
-                  className="font-mono text-sm text-muted-foreground transition-colors hover:text-primary"
+                  className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
                 >
                   {link.label}
                 </a>
@@ -70,7 +70,7 @@ export function SiteNav({ brand, links }: { brand: string; links: NavLink[] }) {
               <Dialog.Popup className="fixed inset-0 z-50 flex h-dvh w-dvw flex-col bg-background font-sans outline-none transition-[opacity,transform] duration-200 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0">
                 <Dialog.Title className="sr-only">Navigation menu</Dialog.Title>
                 <div className="flex items-center justify-between border-b border-line px-6 py-4.5 sm:px-8">
-                  <span className="font-mono text-sm text-muted-foreground">{brand}</span>
+                  <span className="font-heading text-base text-muted-foreground">{brand}</span>
                   <div className="flex items-center gap-1">
                     <ThemeToggle />
                     <Dialog.Close
@@ -96,7 +96,7 @@ export function SiteNav({ brand, links }: { brand: string; links: NavLink[] }) {
                         render={
                           <a
                             href={resolveNavHref(link.href)}
-                            className="font-mono text-2xl text-foreground transition-colors hover:text-primary"
+                            className="font-heading text-2xl font-semibold text-foreground transition-colors hover:text-primary"
                           />
                         }
                       >
