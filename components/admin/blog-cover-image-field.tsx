@@ -5,6 +5,7 @@ import { useRef, useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { getImageSizeWarning } from "@/lib/storage/limits";
 
 export interface UploadImageResult {
   url?: string;
@@ -27,11 +28,26 @@ export function BlogCoverImageField({
     const file = event.target.files?.[0];
     if (!file) return;
 
+    const sizeWarning = getImageSizeWarning(file);
+    if (sizeWarning) {
+      setError(sizeWarning);
+      if (fileInputRef.current) fileInputRef.current.value = "";
+      return;
+    }
+
     setError(null);
     startTransition(async () => {
       const formData = new FormData();
       formData.set("file", file);
-      const result = await uploadAction(formData);
+
+      let result: UploadImageResult;
+      try {
+        result = await uploadAction(formData);
+      } catch {
+        setError("Upload failed — the image may be too large or the connection dropped. Try a smaller file.");
+        if (fileInputRef.current) fileInputRef.current.value = "";
+        return;
+      }
 
       if (result.error) {
         setError(result.error);
@@ -77,7 +93,11 @@ export function BlogCoverImageField({
         Paste a URL or upload an image (PNG/JPEG/WebP/GIF/AVIF, up to 5MB) — stored in Supabase
         Storage. Leave blank to use the decorative placeholder banner.
       </p>
-      {error ? <p className="text-xs text-destructive">{error}</p> : null}
+      {error ? (
+        <p role="alert" className="rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs text-destructive">
+          {error}
+        </p>
+      ) : null}
       {url ? (
         // eslint-disable-next-line @next/next/no-img-element -- previewing an arbitrary host
         <img

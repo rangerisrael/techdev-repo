@@ -129,10 +129,11 @@ list instead of rendering an empty section.
 1. Create a Supabase project (or use an existing one).
 2. Copy `.env.example` to `.env` and set `DATABASE_URL` to the project's
    **pooled** connection string (Project Settings → Database → Connection
-   string → URI, "Transaction" mode, port `6543`). The pooler is required
-   because prepared statements are disabled in `lib/db/client.ts`
-   specifically to work with it (pgbouncer in transaction mode doesn't
-   support them).
+   string → URI, **"Session" mode, port `5432`**). Don't use the
+   "Transaction" mode pooler (port `6543`): with it, a connection froze
+   after a couple of queries whenever a page ran several in parallel
+   (`Promise.all`), so `/` and `/blog` hung forever. Prepared statements
+   stay disabled in `lib/db/client.ts`, which works in either mode.
 3. Generate and run the initial migration:
 
    ```bash

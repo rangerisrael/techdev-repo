@@ -1,5 +1,6 @@
 import { ContactSection } from "@/components/portfolio/contact-section";
 import { ExperienceSection } from "@/components/portfolio/experience-section";
+import { PageBackground } from "@/components/portfolio/page-background";
 import { HeroSection } from "@/components/portfolio/hero-section";
 import { ProjectsSection } from "@/components/portfolio/projects-section";
 import { SiteFooter } from "@/components/portfolio/site-footer";
@@ -30,7 +31,8 @@ export default async function Home() {
   ]);
 
   return (
-    <div className="flex flex-1 flex-col bg-background font-sans text-foreground">
+    <div className="relative isolate flex flex-1 flex-col overflow-x-clip bg-background font-sans text-foreground">
+      <PageBackground />
       <SiteNav brand={siteConfig.brand} links={navLinks} />
       <div className="mx-auto w-full max-w-275 px-6 sm:px-8">
         <HeroSection config={siteConfig} statusItems={statusItems} />
