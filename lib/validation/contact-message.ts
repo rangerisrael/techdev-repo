@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-const MAX_MESSAGE_LENGTH = 4000;
+export const MAX_MESSAGE_LENGTH = 4000;
 
 /**
  * Single source of truth for contact-form validation, shared by the

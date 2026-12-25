@@ -1,9 +1,10 @@
 import "server-only";
 
 import { getStorageClient } from "./client";
+import { MAX_IMAGE_UPLOAD_BYTES, MAX_IMAGE_UPLOAD_MB } from "./limits";
 
 const BUCKET = "blog-images";
-const MAX_FILE_SIZE = 5 * 1024 * 1024;
+const MAX_FILE_SIZE = MAX_IMAGE_UPLOAD_BYTES;
 const ALLOWED_TYPES = new Set(["image/png", "image/jpeg", "image/webp", "image/gif", "image/avif"]);
 
 let bucketEnsured = false;
@@ -40,7 +41,7 @@ export async function uploadBlogImage(file: File): Promise<UploadedBlogImage> {
     throw new Error("Unsupported file type — use PNG, JPEG, WebP, GIF, or AVIF.");
   }
   if (file.size > MAX_FILE_SIZE) {
-    throw new Error("Image is too large — keep it under 5MB.");
+    throw new Error(`Image is too large — keep it under ${MAX_IMAGE_UPLOAD_MB}MB.`);
   }
 
   await ensureBucket();
